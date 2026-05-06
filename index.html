@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>极光数采 AIFD-20D | 内蒙古极光智控科技有限公司</title>
+<style>
+  /* ===== 全局重置 ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+    color: #1a1a2e;
+    background: #fff;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  /* ===== CSS变量 ===== */
+  :root {
+    --aurora-blue: #0066cc;
+    --aurora-cyan: #00b4d8;
+    --aurora-dark: #0a1628;
+    --aurora-light: #e8f4fd;
+    --text-primary: #1a1a2e;
+    --text-secondary: #5a6a7a;
+    --text-light: #8a9aaa;
+    --border: #e0e8f0;
+    --radius: 10px;
+    --shadow: 0 4px 20px rgba(0,102,204,0.1);
+    --shadow-hover: 0 8px 32px rgba(0,102,204,0.18);
+  }
+
+  /* ===== 顶部导航 ===== */
+  #navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(10,22,40,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,180,216,0.2);
+    transition: all 0.3s;
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-icon {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, #0066cc, #00b4d8);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-icon svg { width: 22px; height: 22px; }
+  .logo-text .name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+  .logo-text .sub {
+    font-size: 11px;
+    color: var(--aurora-cyan);
+    letter-spacing: 1px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    font-size: 14px;
+    transition: color 0.2s;
+    position: relative;
+    padding-bottom: 2px;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 2px;
+    background: var(--aurora-cyan);
+    transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: linear-gradient(135deg, #0066cc, #00b4d8);
+    color: #fff !important;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+  .nav-cta::after { display: none !important; }
+
+  /* ===== 轮播图区域 ===== */
+  #hero {
+    margin-top: 64px;
+    position: relative;
+    height: 580px;
+    overflow: hidden;
+    background: var(--aurora-dark);
+  }
+  .slides-wrap {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+  .slide {
+    width: calc(100% / 3);
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .slide-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  /* 幻灯片1 */
+  .slide:nth-child(1) .slide-bg {
+    background: linear-gradient(135deg, #0a1628 0%, #0d2144 40%, #0a1e3a 70%, #051020 100%);
+  }
+  /* 幻灯片2 */
+  .slide:nth-child(2) .slide-bg {
+    background: linear-gradient(135deg, #051020 0%, #0a2040 40%, #0d1e38 70%, #0a1628 100%);
+  }
+  /* 幻灯片3 */
+  .slide:nth-child(3) .slide-bg {
+    background: linear-gradient(135deg, #0d1e38 0%, #0a1830 50%, #061020 100%);
+  }
+  .slide-circuit {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.06;
+    background-image:
+      linear-gradient(rgba(0,180,216,1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,180,216,1) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .slide-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+    width: 100%;
+  }
+  .slide-tag {
+    display: inline-block;
+    background: rgba(0,180,216,0.15);
+    border: 1px solid rgba(0,180,216,0.4);
+    color: var(--aurora-cyan);
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .slide-title {
+    font-size: 44px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .slide-title .highlight {
+    background: linear-gradient(135deg, #0099ff, #00e5ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .slide-desc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    margin-bottom: 36px;
+    line-height: 1.8;
+  }
+  .slide-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0066cc, #00b4d8);
+    color: #fff;
+    padding: 13px 32px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    letter-spacing: 0.5px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,102,204,0.4); }
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.85);
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 15px;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { border-color: var(--aurora-cyan); color: #fff; }
+  /* 轮播控制 */
+  .slide-indicators {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: 8px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+  }
+  .dot.active { background: var(--aurora-cyan); width: 24px; border-radius: 4px; }
+  .slide-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    backdrop-filter: blur(4px);
+  }
+  .slide-arrow:hover { background: rgba(0,180,216,0.3); border-color: var(--aurora-cyan); }
+  .arrow-prev { left: 24px; }
+  .arrow-next { right: 24px; }
+  /* 产品展示浮动卡片 */
+  .hero-device {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 360px;
+  }
+  .device-card {
+    background: rgba(13,33,68,0.85);
+    border: 1px solid rgba(0,180,216,0.3);
+    border-radius: 16px;
+    padding: 28px;
+    backdrop-filter: blur(20px);
+  }
+  .device-model {
+    font-size: 11px;
+    color: var(--aurora-cyan);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .device-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .device-type {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 20px;
+  }
+  /* 设备示意图 SVG */
+  .device-svg-wrap { margin-bottom: 20px; }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .spec-item {
+    background: rgba(0,102,204,0.15);
+    border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .spec-label { font-size: 11px; color: rgba(255,255,255,0.45); margin-bottom: 2px; }
+  .spec-val { font-size: 14px; font-weight: 600; color: #fff; }
+
+  /* ===== 数据统计栏 ===== */
+  #stats {
+    background: linear-gradient(135deg, #0066cc, #0099ff, #00b4d8);
+    padding: 32px 0;
+  }
+  .stats-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .stat-item {
+    text-align: center;
+    padding: 12px 20px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-size: 38px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-unit { font-size: 16px; font-weight: 400; }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.75); }
+
+  /* ===== 通用section样式 ===== */
+  .section { padding: 88px 0; }
+  .section-alt { background: #f5f8fc; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-tag {
+    display: inline-block;
+    background: var(--aurora-light);
+    color: var(--aurora-blue);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.25;
+    margin-bottom: 14px;
+    letter-spacing: -0.5px;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  /* ===== 产品宣传亮点 ===== */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .feature-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(135deg, #0066cc, #00b4d8);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: rgba(0,102,204,0.15); }
+  .feature-card:hover::before { transform: scaleX(1); }
+  .feature-icon {
+    width: 56px; height: 56px;
+    background: var(--aurora-light);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .feature-icon svg { width: 28px; height: 28px; }
+  .feature-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+  .feature-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  /* ===== 产品信息区 ===== */
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .product-visual {
+    position: relative;
+  }
+  .product-img-wrap {
+    background: linear-gradient(135deg, #f0f7ff, #e8f4fd);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .product-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(0,180,216,0.06), transparent 70%);
+    pointer-events: none;
+  }
+  .product-badge {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: linear-gradient(135deg, #0066cc, #00b4d8);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+  .product-info { }
+  .product-model-label {
+    display: inline-block;
+    background: var(--aurora-light);
+    color: var(--aurora-blue);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .product-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .product-subtitle {
+    font-size: 15px;
+    color: var(--aurora-blue);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .product-desc-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+    margin-bottom: 28px;
+  }
+  /* 技术参数表 */
+  .params-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .params-title::before {
+    content: '';
+    width: 4px; height: 16px;
+    background: linear-gradient(#0066cc, #00b4d8);
+    border-radius: 2px;
+    display: block;
+  }
+  .params-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .params-table tr:first-child td { border-top: none; }
+  .params-table td {
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .params-table tr:nth-child(even) td { background: #f8fbff; }
+  .params-table td:first-child {
+    width: 38%;
+    color: var(--text-secondary);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .params-table td:last-child {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  /* 应用场景 */
+  .scenarios-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .scenario-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 18px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .scenario-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(0,102,204,0.2); }
+  .scenario-icon-wrap {
+    width: 60px; height: 60px;
+    background: var(--aurora-light);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    transition: background 0.3s;
+  }
+  .scenario-card:hover .scenario-icon-wrap { background: linear-gradient(135deg, #0066cc, #00b4d8); }
+  .scenario-card:hover .scenario-icon-wrap svg path,
+  .scenario-card:hover .scenario-icon-wrap svg rect,
+  .scenario-card:hover .scenario-icon-wrap svg circle { stroke: #fff; }
+  .scenario-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  .scenario-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ===== 为什么选择我们 ===== */
+  .why-layout {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .why-left { }
+  .why-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: 18px;
+  }
+  .why-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+  .why-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .why-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .why-check {
+    width: 24px; height: 24px;
+    background: linear-gradient(135deg, #0066cc, #00b4d8);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .why-check svg { width: 14px; height: 14px; }
+  .why-item-text { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+  .why-item-text strong { color: var(--text-primary); }
+  .why-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .why-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    transition: all 0.3s;
+  }
+  .why-card:hover { box-shadow: var(--shadow); border-color: rgba(0,102,204,0.2); }
+  .why-card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .why-card-num {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--aurora-blue);
+    margin-bottom: 4px;
+    line-height: 1;
+  }
+  .why-card-label { font-size: 13px; color: var(--text-secondary); }
+
+  /* ===== 联系方式 ===== */
+  #contact {
+    background: linear-gradient(135deg, #0a1628, #0d2144);
+    padding: 88px 0;
+  }
+  #contact .section-title { color: #fff; }
+  #contact .section-sub { color: rgba(255,255,255,0.6); }
+  #contact .section-tag { background: rgba(0,180,216,0.15); color: var(--aurora-cyan); }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .contact-info { }
+  .contact-info-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 18px; }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .contact-item-icon {
+    width: 42px; height: 42px;
+    background: rgba(0,102,204,0.25);
+    border: 1px solid rgba(0,180,216,0.3);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-item-icon svg { width: 20px; height: 20px; }
+  .contact-item-label { font-size: 12px; color: rgba(255,255,255,0.45); margin-bottom: 3px; }
+  .contact-item-val { font-size: 15px; color: #fff; font-weight: 500; }
+  /* 留言表单 */
+  .contact-form {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 16px;
+    padding: 36px 32px;
+    backdrop-filter: blur(12px);
+  }
+  .form-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .form-title::before {
+    content: '';
+    width: 4px; height: 18px;
+    background: linear-gradient(#0066cc, #00b4d8);
+    border-radius: 2px;
+    display: block;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-label { font-size: 13px; color: rgba(255,255,255,0.65); font-weight: 500; }
+  .form-input, .form-select, .form-textarea {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(0,180,216,0.25);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    padding: 11px 14px;
+    font-family: inherit;
+    transition: border-color 0.2s, background 0.2s;
+    width: 100%;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    outline: none;
+    border-color: var(--aurora-cyan);
+    background: rgba(0,180,216,0.08);
+  }
+  .form-select option { background: #0d2144; color: #fff; }
+  .form-textarea { height: 100px; resize: vertical; }
+  .form-submit {
+    width: 100%;
+    background: linear-gradient(135deg, #0066cc, #00b4d8);
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.25s;
+    letter-spacing: 1px;
+  }
+  .form-submit:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,102,204,0.4); }
+  .form-note { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 10px; text-align: center; }
+  /* 提交成功提示 */
+  #submit-success {
+    display: none;
+    background: rgba(0,180,100,0.15);
+    border: 1px solid rgba(0,200,100,0.3);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 12px;
+    text-align: center;
+    color: #5dde9a;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* ===== 页脚 ===== */
+  footer {
+    background: #060e1c;
+    padding: 40px 0 24px;
+    border-top: 1px solid rgba(0,180,216,0.1);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  .footer-brand .company {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    margin-top: 10px;
+  }
+  .footer-brand .desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.7;
+    max-width: 260px;
+  }
+  .footer-links-group { }
+  .footer-links-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+  .footer-links-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .footer-links-list a {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    transition: color 0.2s;
+  }
+  .footer-links-list a:hover { color: var(--aurora-cyan); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+  .footer-icp { font-size: 12px; color: rgba(255,255,255,0.25); }
+  .footer-icp a { color: rgba(255,255,255,0.3); transition: color 0.2s; }
+  .footer-icp a:hover { color: rgba(255,255,255,0.6); }
+
+  /* ===== 浮动客服按钮 ===== */
+  #float-btn {
+    position: fixed;
+    right: 28px;
+    bottom: 88px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+  }
+  .float-action {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0066cc, #00b4d8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,102,204,0.35);
+    transition: all 0.25s;
+    position: relative;
+  }
+  .float-action:hover { transform: scale(1.08); box-shadow: 0 6px 22px rgba(0,102,204,0.5); }
+  .float-action svg { width: 22px; height: 22px; }
+  .float-tip {
+    position: absolute;
+    right: 58px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #0d2144;
+    color: #fff;
+    font-size: 12px;
+    white-space: nowrap;
+    padding: 5px 10px;
+    border-radius: 6px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .float-action:hover .float-tip { opacity: 1; }
+  #back-top {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(0,180,216,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #back-top.visible { opacity: 1; pointer-events: auto; }
+  #back-top:hover { background: rgba(0,102,204,0.3); }
+  #back-top svg { width: 18px; height: 18px; }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部导航 ===== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero">
+      <div class="logo-icon">
+        <svg viewBox="0 0 22 22" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round">
+          <path d="M3 11 Q7 4 11 11 Q15 18 19 11"/>
+          <circle cx="11" cy="11" r="2.5" fill="white" stroke="none"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <div class="name">极光智控科技</div>
+        <div class="sub">AURORA CONTROL TECH</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#hero">首页</a></li>
+      <li><a href="#features">产品优势</a></li>
+      <li><a href="#product">产品详情</a></li>
+      <li><a href="#scenarios">应用场景</a></li>
+      <li><a href="#contact" class="nav-cta">立即咨询</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== 轮播英雄区 ===== -->
+<section id="hero">
+  <div class="slides-wrap" id="slidesWrap">
+
+    <!-- 幻灯片 1 -->
+    <div class="slide">
+      <div class="slide-bg"></div>
+      <div class="slide-circuit"></div>
+      <div class="slide-content">
+        <div class="slide-tag">新一代工业数据采集</div>
+        <h1 class="slide-title">极光数采<br><span class="highlight">AIFD-20D</span></h1>
+        <p class="slide-desc">高精度模拟量数据采集仪，20路同步采集，工业级防护，全面赋能工业物联网与智能监控系统</p>
+        <div class="slide-btns">
+          <button class="btn-primary" onclick="document.getElementById('product').scrollIntoView({behavior:'smooth'})">查看产品详情</button>
+          <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">免费咨询</button>
+        </div>
+      </div>
+      <div class="hero-device">
+        <div class="device-card">
+          <div class="device-model">MODEL · AIFD-20D</div>
+          <div class="device-name">极光数采</div>
+          <div class="device-type">模拟量数据采集仪</div>
+          <div class="device-svg-wrap">
+            <!-- 产品设备示意SVG -->
+            <svg viewBox="0 0 300 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- 主机箱体 -->
+              <rect x="10" y="30" width="280" height="100" rx="8" fill="#0d2858" stroke="rgba(0,180,216,0.5)" stroke-width="1"/>
+              <!-- 面板线条装饰 -->
+              <rect x="18" y="38" width="264" height="84" rx="4" fill="none" stroke="rgba(0,180,216,0.15)" stroke-width="0.5"/>
+              <!-- 产品标牌区域 -->
+              <rect x="22" y="44" width="90" height="38" rx="4" fill="rgba(0,102,204,0.3)" stroke="rgba(0,180,216,0.3)" stroke-width="0.5"/>
+              <text x="67" y="60" text-anchor="middle" fill="#00b4d8" font-size="8" font-family="Arial" font-weight="bold">极光数采</text>
+              <text x="67" y="73" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="7" font-family="Arial">AIFD-20D</text>
+              <!-- 状态指示灯 -->
+              <g>
+                <circle cx="26" cy="97" r="3.5" fill="#00ff88"/>
+                <circle cx="38" cy="97" r="3.5" fill="#0066cc"/>
+                <circle cx="50" cy="97" r="3.5" fill="#ff8800"/>
+                <circle cx="62" cy="97" r="3.5" fill="#00b4d8"/>
+                <text x="26" y="110" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="6" font-family="Arial">RUN</text>
+                <text x="38" y="110" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="6" font-family="Arial">NET</text>
+                <text x="50" y="110" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="6" font-family="Arial">ALM</text>
+                <text x="62" y="110" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="6" font-family="Arial">COM</text>
+              </g>
+              <!-- 采集通道接线端子（20路）-->
+              <rect x="120" y="42" width="160" height="76" rx="3" fill="rgba(0,30,80,0.6)" stroke="rgba(0,180,216,0.2)" stroke-width="0.5"/>
+              <text x="200" y="55" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="7" font-family="Arial">ANALOG INPUT (20CH)</text>
+              <!-- 端子排 - 上排 10路 -->
+              <g>
+                <rect x="126" y="60" width="148" height="24" rx="2" fill="rgba(0,50,120,0.5)"/>
+                <!-- 10个端子 -->
+                <rect x="129" y="63" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="143" y="63" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="157" y="63" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="171" y="63" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="185" y="63" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="199" y="63" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="213" y="63" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="227" y="63" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="241" y="63" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="255" y="63" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+              </g>
+              <!-- 端子排 - 下排 10路 -->
+              <g>
+                <rect x="126" y="88" width="148" height="24" rx="2" fill="rgba(0,50,120,0.5)"/>
+                <rect x="129" y="91" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="143" y="91" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="157" y="91" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="171" y="91" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="185" y="91" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="199" y="91" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="213" y="91" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="227" y="91" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="241" y="91" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+                <rect x="255" y="91" width="12" height="18" rx="1" fill="#1a3a7a" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+              </g>
+              <!-- DIN导轨安装孔 -->
+              <rect x="10" y="125" width="280" height="8" rx="3" fill="rgba(0,30,80,0.8)" stroke="rgba(0,180,216,0.2)" stroke-width="0.5"/>
+              <rect x="20" y="127" width="14" height="4" rx="2" fill="rgba(0,180,216,0.3)"/>
+              <rect x="266" y="127" width="14" height="4" rx="2" fill="rgba(0,180,216,0.3)"/>
+              <!-- 底部标注 -->
+              <text x="150" y="148" text-anchor="middle" fill="rgba(255,255,255,0.25)" font-size="6.5" font-family="Arial">内蒙古极光智控科技有限公司</text>
+            </svg>
+          </div>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <div class="spec-label">采集通道</div>
+              <div class="spec-val">20路</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">精度等级</div>
+              <div class="spec-val">0.1级</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">采样速率</div>
+              <div class="spec-val">50ms/通道</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">通信接口</div>
+              <div class="spec-val">RS485/以太网</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 幻灯片 2 -->
+    <div class="slide">
+      <div class="slide-bg"></div>
+      <div class="slide-circuit"></div>
+      <div class="slide-content" style="max-width:1200px;margin:0 auto;padding:0 60px;">
+        <div class="slide-tag">工业级可靠性</div>
+        <h1 class="slide-title">宽温宽压<br><span class="highlight">IP56防护</span></h1>
+        <p class="slide-desc">-20°C～+70°C 宽温工作范围，100～240V AC 宽电压输入，IP56防尘防水，防静电抗雷击，适应各类恶劣工业现场</p>
+        <div class="slide-btns">
+          <button class="btn-primary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">了解产品优势</button>
+          <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">获取报价</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 幻灯片 3 -->
+    <div class="slide">
+      <div class="slide-bg"></div>
+      <div class="slide-circuit"></div>
+      <div class="slide-content" style="max-width:1200px;margin:0 auto;padding:0 60px;">
+        <div class="slide-tag">全协议集成</div>
+        <h1 class="slide-title">即插即用<br><span class="highlight">快速集成</span></h1>
+        <p class="slide-desc">支持 Modbus RTU/TCP 等主流工业协议，双RS-485冗余 + RJ45以太网，可直接接入各类 DCS/PLC/SCADA 系统，无需额外网关</p>
+        <div class="slide-btns">
+          <button class="btn-primary" onclick="document.getElementById('scenarios').scrollIntoView({behavior:'smooth'})">查看应用场景</button>
+          <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">技术支持</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /slides-wrap -->
+
+  <!-- 切换箭头 -->
+  <button class="slide-arrow arrow-prev" id="prevBtn" aria-label="上一张">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <button class="slide-arrow arrow-next" id="nextBtn" aria-label="下一张">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+  <!-- 指示点 -->
+  <div class="slide-indicators">
+    <button class="dot active" data-i="0"></button>
+    <button class="dot" data-i="1"></button>
+    <button class="dot" data-i="2"></button>
+  </div>
+</section>
+
+<!-- ===== 数据统计栏 ===== -->
+<div id="stats">
+  <div class="stats-wrap">
+    <div class="stat-item">
+      <div class="stat-num">20<span class="stat-unit">路</span></div>
+      <div class="stat-label">同步采集通道</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0.1<span class="stat-unit">级</span></div>
+      <div class="stat-label">测量精度等级</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1000<span class="stat-unit">+</span></div>
+      <div class="stat-label">工程项目案例</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7×24<span class="stat-unit">h</span></div>
+      <div class="stat-label">技术支持服务</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 产品优势特性 ===== -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">产品优势</span>
+      <h2 class="section-title">为什么选择极光数采 AIFD-20D</h2>
+      <p class="section-sub">集采集、显示、控制、通信于一体的全能型智能数据采集终端，专为解决工业现场复杂痛点而生</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 28 28" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round">
+            <rect x="3" y="8" width="22" height="14" rx="3"/>
+            <path d="M7 15l3-4 4 6 3-5 4 3"/>
+            <circle cx="6" cy="5" r="1.5" fill="#0066cc" stroke="none"/>
+            <circle cx="14" cy="5" r="1.5" fill="#0066cc" stroke="none"/>
+            <circle cx="22" cy="5" r="1.5" fill="#0066cc" stroke="none"/>
+          </svg>
+        </div>
+        <div class="feature-title">20路全能信号混接采集</div>
+        <div class="feature-desc">20路三端子差分输入，支持9种热电偶、7种热电阻及0~5V/1~5V/0~20mA/4~20mA等全规格模拟量混接，覆盖温度、压力、液位、流量等全物理量，无需额外扩展模块。</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 28 28" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round">
+            <path d="M14 3L3 9v10l11 6 11-6V9L14 3z"/>
+            <path d="M14 3v22M3 9l11 6 11-6"/>
+          </svg>
+        </div>
+        <div class="feature-title">IP56工业级防护，无惧干扰</div>
+        <div class="feature-desc">IP56防护等级，-20°C～+70°C宽温工作，100~240V AC宽电压输入，防静电、抗雷击电路设计，双RS-485冗余通信，保障设备在恶劣工况下稳定运行。</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 28 28" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="14" cy="14" r="5"/>
+            <circle cx="14" cy="14" r="10"/>
+            <path d="M14 4v4M14 20v4M4 14h4M20 14h4"/>
+          </svg>
+        </div>
+        <div class="feature-title">双路冗余通信，多协议集成</div>
+        <div class="feature-desc">标配双RS-485（Modbus RTU）+ RJ45以太网（Modbus TCP），双路总线独立运行互为冗余，一路故障自动切换；可直接接入DCS/PLC，无需额外网关。</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 28 28" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 18V12a10 10 0 0 1 20 0v6"/>
+            <rect x="2" y="18" width="6" height="8" rx="2"/>
+            <rect x="20" y="18" width="6" height="8" rx="2"/>
+            <path d="M8 22h12"/>
+          </svg>
+        </div>
+        <div class="feature-title">高精度，50ms高速实时响应</div>
+        <div class="feature-desc">16bit高精度A/D转换，0.1级测量精度；50ms/通道高速采样，快速捕捉动态变化；120dB高共模抑制比，有效抑制工业现场复杂电磁干扰，数据稳定无漂移。</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 28 28" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round">
+            <rect x="5" y="3" width="18" height="22" rx="3"/>
+            <path d="M9 8h10M9 12h10M9 16h7"/>
+            <circle cx="21" cy="21" r="5" fill="#e8f4fd" stroke="#0066cc"/>
+            <path d="M19 21l1.5 1.5L23 19.5"/>
+          </svg>
+        </div>
+        <div class="feature-title">双重看门狗 + 掉电保护</div>
+        <div class="feature-desc">内置软硬件双重看门狗，防程序跑飞死机；掉电保护确保关键配置不丢失；自动检测热电偶/热电阻开路短路，故障信息实时上报，设备运行7×24小时不中断。</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 28 28" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 6h20M4 12h14M4 18h16"/>
+            <circle cx="22" cy="18" r="4" fill="#e8f4fd"/>
+            <path d="M20.5 18l1 1 2-2"/>
+          </svg>
+        </div>
+        <div class="feature-title">触摸屏本地组态，零基础上手</div>
+        <div class="feature-desc">内置高清触摸屏，无需电脑即可直接设置地址、波特率、通道及报警参数，一键保存配置；引导式菜单导航，初次接触也能快速完成调试，极大简化现场维护流程。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 产品详细信息 ===== -->
+<section id="product" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">产品详情</span>
+      <h2 class="section-title">极光数采 AIFD-20D 技术规格</h2>
+      <p class="section-sub">工业级全能型智能数据采集终端，集采集、显示、控制、通信于一体，20路高精度差分输入</p>
+    </div>
+    <div class="product-layout">
+      <!-- 左侧产品图示 -->
+      <div class="product-visual">
+        <div class="product-img-wrap">
+          <div class="product-badge">热销型号</div>
+          <svg viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:360px;margin:0 auto">
+            <!-- 主箱体 -->
+            <rect x="20" y="40" width="320" height="180" rx="12" fill="#0d1e40" stroke="#1a4080" stroke-width="1.5"/>
+            <!-- 顶部装饰条 -->
+            <rect x="20" y="40" width="320" height="6" rx="3" fill="#0066cc" opacity="0.8"/>
+            <!-- 内侧面板区域 -->
+            <rect x="30" y="56" width="300" height="154" rx="6" fill="#0a1830" stroke="#1a3060" stroke-width="0.5"/>
+            <!-- 左侧信息面板 -->
+            <rect x="38" y="64" width="100" height="68" rx="4" fill="#0d2858" stroke="#1a4090" stroke-width="0.5"/>
+            <text x="88" y="84" text-anchor="middle" fill="#00b4d8" font-size="10" font-family="Arial" font-weight="bold" letter-spacing="1">极光数采</text>
+            <text x="88" y="99" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="9" font-family="Arial">AIFD-20D</text>
+            <text x="88" y="113" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="7.5" font-family="Arial">模拟量数据采集仪</text>
+            <text x="88" y="126" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-size="7" font-family="Arial">20-CH ANALOG INPUT</text>
+            <!-- 指示灯区域 -->
+            <rect x="38" y="140" width="100" height="36" rx="4" fill="#0d2858" stroke="#1a4090" stroke-width="0.5"/>
+            <circle cx="55" cy="158" r="5" fill="#00ff88"/>
+            <circle cx="72" cy="158" r="5" fill="#0080ff"/>
+            <circle cx="89" cy="158" r="5" fill="#ffaa00"/>
+            <circle cx="106" cy="158" r="5" fill="#00b4d8"/>
+            <circle cx="123" cy="158" r="5" fill="#ff4444" opacity="0.4"/>
+            <text x="55" y="171" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-size="5.5" font-family="Arial">RUN</text>
+            <text x="72" y="171" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-size="5.5" font-family="Arial">NET</text>
+            <text x="89" y="171" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-size="5.5" font-family="Arial">ALM</text>
+            <text x="106" y="171" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-size="5.5" font-family="Arial">COM</text>
+            <text x="123" y="171" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-size="5.5" font-family="Arial">ERR</text>
+            <!-- 通信接口区 -->
+            <rect x="38" y="184" width="100" height="20" rx="3" fill="#0d2858" stroke="#1a4090" stroke-width="0.5"/>
+            <rect x="42" y="187" width="28" height="14" rx="2" fill="#1a3a7a" stroke="#0066cc" stroke-width="0.5"/>
+            <rect x="74" y="187" width="28" height="14" rx="2" fill="#1a3a7a" stroke="#0066cc" stroke-width="0.5"/>
+            <rect x="106" y="187" width="28" height="14" rx="2" fill="#1a3a7a" stroke="#0066cc" stroke-width="0.5"/>
+            <text x="56" y="196" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="5.5" font-family="Arial">RS485</text>
+            <text x="88" y="196" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="5.5" font-family="Arial">ETH</text>
+            <text x="120" y="196" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="5.5" font-family="Arial">PWR</text>
+            <!-- 采集通道端子区 - 20路 -->
+            <rect x="148" y="64" width="174" height="148" rx="4" fill="#0a1830" stroke="#1a3060" stroke-width="0.5"/>
+            <text x="235" y="78" text-anchor="middle" fill="rgba(255,255,255,0.35)" font-size="7.5" font-family="Arial" letter-spacing="1">ANALOG INPUT</text>
+            <!-- 上排端子 CH1-CH10 -->
+            <rect x="154" y="84" width="162" height="50" rx="3" fill="#0d2040" stroke="#1a3a6a" stroke-width="0.5"/>
+            <text x="235" y="93" text-anchor="middle" fill="rgba(0,180,216,0.5)" font-size="6" font-family="Arial">CH 01-10</text>
+            <!-- 10个端子块 -->
+            <rect x="157" y="97" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="172" y="97" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="187" y="97" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="202" y="97" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="217" y="97" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="232" y="97" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="247" y="97" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="262" y="97" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="277" y="97" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="292" y="97" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <!-- 下排端子 CH11-CH20 -->
+            <rect x="154" y="140" width="162" height="50" rx="3" fill="#0d2040" stroke="#1a3a6a" stroke-width="0.5"/>
+            <text x="235" y="149" text-anchor="middle" fill="rgba(0,180,216,0.5)" font-size="6" font-family="Arial">CH 11-20</text>
+            <rect x="157" y="153" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="172" y="153" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="187" y="153" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="202" y="153" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="217" y="153" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="232" y="153" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="247" y="153" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="262" y="153" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="277" y="153" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <rect x="292" y="153" width="13" height="33" rx="2" fill="#162852" stroke="rgba(0,180,216,0.4)" stroke-width="0.5"/>
+            <!-- DIN导轨 -->
+            <rect x="20" y="220" width="320" height="10" rx="4" fill="#0a1630" stroke="#1a3060" stroke-width="1"/>
+            <rect x="30" y="223" width="20" height="4" rx="2" fill="#1a4080"/>
+            <rect x="310" y="223" width="20" height="4" rx="2" fill="#1a4080"/>
+            <!-- 底部公司 -->
+            <text x="180" y="258" text-anchor="middle" fill="rgba(0,180,216,0.4)" font-size="9" font-family="Arial" letter-spacing="1.5">内蒙古极光智控科技有限公司</text>
+            <text x="180" y="270" text-anchor="middle" fill="rgba(255,255,255,0.2)" font-size="7.5" font-family="Arial">www.aurora-control.com</text>
+          </svg>
+          <p style="font-size:12px;color:#8a9aaa;margin-top:16px;text-align:center">极光数采 AIFD-20D · 模拟量数据采集仪</p>
+        </div>
+      </div>
+      <!-- 右侧产品信息 -->
+      <div class="product-info">
+        <div class="product-model-label">AIFD-20D</div>
+        <h2 class="product-title">极光数采<br>全能型智能采集终端</h2>
+        <div class="product-subtitle">工业级高精度 · 集采集显示控制通信于一体</div>
+        <p class="product-desc-text">
+          极光数采 AIFD-20D 是一款工业级高精度全能型数据采集终端，将传统需要多台设备才能实现的<strong>显示、控制、变送、通信</strong>功能集成于一体，极大简化系统架构，降低硬件成本和维护难度。设备配置20路三端子差分模拟量输入，兼容热电偶、热电阻及全规格电流电压信号，广泛应用于流程工业与离散制造各领域。
+        </p>
+        <div class="params-title">技术参数规格</div>
+        <table class="params-table">
+          <tr><td>产品型号</td><td>AIFD-20D</td></tr>
+          <tr><td>模拟量输入通道</td><td>20路三端子差分输入</td></tr>
+          <tr><td>输入信号类型</td><td>热电偶（9种）/ 热电阻（7种）/ 0~5V / 1~5V / 0~20mA / 4~20mA</td></tr>
+          <tr><td>测量精度</td><td>0.1级（±0.1% F.S.）</td></tr>
+          <tr><td>A/D 分辨率</td><td>16 bit</td></tr>
+          <tr><td>采样速率</td><td>50ms / 通道</td></tr>
+          <tr><td>共模抑制比</td><td>120 dB</td></tr>
+          <tr><td>通信接口</td><td>双 RS-485 + RJ45 以太网（冗余配置）</td></tr>
+          <tr><td>通信协议</td><td>Modbus RTU / Modbus TCP</td></tr>
+          <tr><td>供电电源</td><td>100~240V AC，50/60Hz</td></tr>
+          <tr><td>工作温度</td><td>-20°C ～ +70°C</td></tr>
+          <tr><td>防护等级</td><td>IP56（带防护机箱）</td></tr>
+          <tr><td>显示方式</td><td>高清触摸屏（支持本地组态）</td></tr>
+          <tr><td>安装方式</td><td>DIN35导轨安装</td></tr>
+          <tr><td>外形尺寸</td><td>233 × 203 × 57 mm</td></tr>
+        </table>
+        <!-- 定制化服务 -->
+        <div style="margin-top:28px;background:linear-gradient(135deg,#f0f7ff 0%,#e8f4fd 50%,#dbeafe 100%);border:1.5px solid rgba(0,102,204,0.15);border-radius:12px;padding:24px;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:rgba(0,102,204,0.06);border-radius:50%;"></div>
+          <div style="position:absolute;bottom:-15px;left:-15px;width:60px;height:60px;background:rgba(0,180,216,0.08);border-radius:50%;"></div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0066cc" stroke-width="2" stroke-linecap="round" style="width:22px;height:22px;flex-shrink:0;">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+            <span style="font-size:16px;font-weight:700;color:var(--aurora-blue);">多通道定制化服务</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div style="background:rgba(255,255,255,0.8);border-radius:8px;padding:16px;border:1px solid rgba(0,102,204,0.1);">
+              <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+                <svg viewBox="0 0 20 20" fill="#00b4d8" style="width:16px;height:16px;"><rect x="2" y="5" width="4" height="10" rx="1"/><rect x="8" y="3" width="4" height="14" rx="1"/><rect x="14" y="6" width="4" height="8" rx="1"/></svg>
+                通道数量定制
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;">可根据项目实际需求灵活配置采集通道数量，支持 <strong style="color:var(--aurora-blue);">2通道至40通道</strong> 自由选配，按需定制，避免资源浪费，降低项目成本。</div>
+              <div style="margin-top:10px;display:flex;align-items:center;gap:6px;">
+                <span style="background:var(--aurora-blue);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600;">2CH</span>
+                <span style="color:var(--text-light);font-size:12px;">—</span>
+                <span style="background:var(--aurora-cyan);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600;">20CH</span>
+                <span style="color:var(--text-light);font-size:12px;">—</span>
+                <span style="background:linear-gradient(135deg,#0066cc,#00b4d8);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600;">40CH</span>
+              </div>
+            </div>
+            <div style="background:rgba(255,255,255,0.8);border-radius:8px;padding:16px;border:1px solid rgba(0,102,204,0.1);">
+              <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+                <svg viewBox="0 0 20 20" fill="none" stroke="#00b4d8" stroke-width="1.8" stroke-linecap="round" style="width:16px;height:16px;">
+                  <path d="M10 2v16M2 10h16M5 5l10 10M15 5L5 15"/>
+                </svg>
+                通信协议定制
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;">除标准 Modbus RTU/TCP 协议外，支持<strong style="color:var(--aurora-blue);">各类私有协议定制开发</strong>，无缝对接主流 DCS、SCADA、PLC 及第三方系统，满足不同行业通信规范。</div>
+              <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px;">
+                <span style="background:rgba(0,102,204,0.08);color:var(--aurora-blue);font-size:10px;padding:2px 6px;border-radius:4px;">DCS对接</span>
+                <span style="background:rgba(0,102,204,0.08);color:var(--aurora-blue);font-size:10px;padding:2px 6px;border-radius:4px;">SCADA</span>
+                <span style="background:rgba(0,102,204,0.08);color:var(--aurora-blue);font-size:10px;padding:2px 6px;border-radius:4px;">PLC通信</span>
+                <span style="background:rgba(0,102,204,0.08);color:var(--aurora-blue);font-size:10px;padding:2px 6px;border-radius:4px;">私有协议</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">立即询价</button>
+          <button style="background:transparent;color:var(--aurora-blue);border:1.5px solid var(--aurora-blue);padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.background='var(--aurora-light)'" onmouseout="this.style.background='transparent'">下载说明书</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 应用场景 ===== -->
+<section id="scenarios" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">应用场景</span>
+      <h2 class="section-title">广泛适用各行业过程监控</h2>
+      <p class="section-sub">极光数采 AIFD-20D 已在多个行业得到成熟应用，稳定运行，值得信赖</p>
+    </div>
+    <div class="scenarios-grid">
+      <div class="scenario-card">
+        <div class="scenario-icon-wrap">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round">
+            <path d="M16 4v6M8 8l4 4M24 8l-4 4"/>
+            <rect x="6" y="14" width="20" height="14" rx="3"/>
+            <path d="M10 21h4M18 21h4M10 25h12"/>
+          </svg>
+        </div>
+        <div class="scenario-name">电力行业</div>
+        <div class="scenario-desc">变电站、发电厂电气量采集监控，确保电网稳定运行</div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-icon-wrap">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="16" cy="16" r="8"/>
+            <path d="M16 8V4M16 28v-4M8 16H4M28 16h-4"/>
+            <path d="M11.3 11.3L8.5 8.5M21 21l2.8 2.8M11.3 20.7L8.5 23.5M21 11l2.8-2.8"/>
+          </svg>
+        </div>
+        <div class="scenario-name">石油化工</div>
+        <div class="scenario-desc">管道压力、温度、流量实时监测，保障生产安全</div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-icon-wrap">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round">
+            <rect x="4" y="4" width="24" height="20" rx="3"/>
+            <path d="M8 28v-4M16 28v-8M24 28v-2"/>
+            <path d="M8 18l4-4 4 5 4-6 4 3"/>
+          </svg>
+        </div>
+        <div class="scenario-name">冶金钢铁</div>
+        <div class="scenario-desc">炉温、液位、压力多参数采集，提升生产效率</div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-icon-wrap">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round">
+            <path d="M6 26V12l10-8 10 8v14"/>
+            <rect x="12" y="18" width="8" height="8"/>
+            <path d="M16 18v8"/>
+          </svg>
+        </div>
+        <div class="scenario-name">市政水务</div>
+        <div class="scenario-desc">泵站、水厂液位流量监控，保障城市供水安全</div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-icon-wrap">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 20h6l3-8 4 12 3-10 3 6h5"/>
+            <path d="M4 26h24"/>
+          </svg>
+        </div>
+        <div class="scenario-name">环保监测</div>
+        <div class="scenario-desc">废气废水排放在线监测，满足环保合规要求</div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-icon-wrap">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round">
+            <rect x="4" y="8" width="24" height="16" rx="3"/>
+            <path d="M10 16h12M16 12v8"/>
+          </svg>
+        </div>
+        <div class="scenario-name">制药 / 食品</div>
+        <div class="scenario-desc">无菌环境温湿度、洁净度监测，满足GMP认证要求，保障产品质量</div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-icon-wrap">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="16" cy="12" r="6"/>
+            <path d="M6 28c0-5.52 4.48-10 10-10s10 4.48 10 10"/>
+            <path d="M16 18v6M13 22l3 2 3-2"/>
+          </svg>
+        </div>
+        <div class="scenario-name">离散制造</div>
+        <div class="scenario-desc">设备状态监控与预测性维护，提升OEE（设备综合效率）与生产良率</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 为什么选择我们 ===== -->
+<section id="why" class="section section-alt">
+  <div class="container">
+    <div class="why-layout">
+      <div class="why-left">
+        <span class="section-tag">核心竞争力</span>
+        <h2 class="why-title">专注数据采集<br>十年技术积累</h2>
+        <p class="why-sub">内蒙古极光智控科技有限公司深耕工业数据采集领域，拥有完整的研发、生产、销售、服务体系，为客户提供可靠的数据采集解决方案。</p>
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-check">
+              <svg viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M2.5 7l3 3 6-6"/></svg>
+            </div>
+            <div class="why-item-text"><strong>自主研发生产</strong>——核心芯片与软件完全自主可控，稳定可靠，交付周期短</div>
+          </div>
+          <div class="why-item">
+            <div class="why-check">
+              <svg viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M2.5 7l3 3 6-6"/></svg>
+            </div>
+            <div class="why-item-text"><strong>严格质量管控</strong>——产品经过老化测试、EMC认证、高低温循环测试，品质有保障</div>
+          </div>
+          <div class="why-item">
+            <div class="why-check">
+              <svg viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M2.5 7l3 3 6-6"/></svg>
+            </div>
+            <div class="why-item-text"><strong>专业技术支持</strong>——7×24小时技术热线，远程调试，快速响应，驻场服务</div>
+          </div>
+          <div class="why-item">
+            <div class="why-check">
+              <svg viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M2.5 7l3 3 6-6"/></svg>
+            </div>
+            <div class="why-item-text"><strong>定制化开发能力</strong>——支持二次开发、私有协议对接、项目定制化需求</div>
+          </div>
+        </div>
+      </div>
+      <div class="why-right">
+        <div class="why-card">
+          <div class="why-card-icon" style="background:#e8f4fd">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <div class="why-card-num">10+</div>
+          <div class="why-card-label">年专注工业数采</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon" style="background:#e8f4fd">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="why-card-num">1000+</div>
+          <div class="why-card-label">成功服务客户</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon" style="background:#e8f4fd">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="why-card-num">3年</div>
+          <div class="why-card-label">产品质保承诺</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon" style="background:#e8f4fd">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.4 2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.95-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="why-card-num">24h</div>
+          <div class="why-card-label">全天候技术支持</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 联系方式 + 在线留言 ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">联系我们</span>
+      <h2 class="section-title">获取专业技术支持与报价</h2>
+      <p class="section-sub">我们的工程师团队随时准备为您提供专业解答，欢迎来电咨询或在线留言</p>
+    </div>
+    <div class="contact-layout">
+      <!-- 联系信息 -->
+      <div class="contact-info">
+        <div class="contact-info-title">联系方式</div>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00b4d8" stroke-width="1.8" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.4 2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.95-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">销售联系人</div>
+              <div class="contact-item-val">杨女士：15694785731</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00b4d8" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">商务邮箱</div>
+              <div class="contact-item-val">15694785731@163.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00b4d8" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">公司地址</div>
+              <div class="contact-item-val">内蒙古呼和浩特市赛罕区呼伦贝尔南路</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00b4d8" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">服务时间</div>
+              <div class="contact-item-val">工作日 9:00-18:00（技术支持全天）</div>
+            </div>
+          </div>
+        </div>
+        <!-- 微信二维码占位 -->
+        <div style="margin-top:28px;padding:20px;background:rgba(255,255,255,0.05);border:1px solid rgba(0,180,216,0.2);border-radius:12px;display:flex;align-items:center;gap:16px;">
+          <div style="width:70px;height:70px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#00b4d8" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="14" width="3" height="3"/><rect x="14" y="18" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/></svg>
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:4px;">微信扫码咨询</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.45);">扫描二维码添加业务专员，快速获取产品资料与报价</div>
+          </div>
+        </div>
+      </div>
+      <!-- 在线留言表单 -->
+      <div class="contact-form">
+        <div class="form-title">在线咨询留言</div>
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">您的姓名 *</label>
+              <input class="form-input" type="text" placeholder="请输入您的姓名" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">联系电话 *</label>
+              <input class="form-input" type="tel" placeholder="请输入手机号码" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">所在单位</label>
+              <input class="form-input" type="text" placeholder="请输入单位名称">
+            </div>
+            <div class="form-group">
+              <label class="form-label">咨询类型 *</label>
+              <select class="form-select" required>
+                <option value="" disabled selected>请选择咨询类型</option>
+                <option value="quote">产品报价</option>
+                <option value="tech">技术支持</option>
+                <option value="custom">定制开发</option>
+                <option value="demo">样品申请</option>
+                <option value="agent">代理合作</option>
+                <option value="other">其他咨询</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row" style="margin-bottom:14px">
+            <div class="form-group full">
+              <label class="form-label">邮箱地址</label>
+              <input class="form-input" type="email" placeholder="请输入邮箱（选填）">
+            </div>
+          </div>
+          <div class="form-group full" style="margin-bottom:14px">
+            <label class="form-label">留言内容 *</label>
+            <textarea class="form-textarea" placeholder="请描述您的需求，如：采集信号类型、通道数量、应用场景、系统集成需求等" required></textarea>
+          </div>
+          <button type="submit" class="form-submit">提交留言 →</button>
+          <p class="form-note">提交后我们将在1个工作日内与您联系，请保持手机畅通</p>
+        </form>
+        <div id="submit-success">
+          ✓ 留言已成功提交！我们的专业工程师将在1个工作日内与您联系，感谢您对极光数采的关注。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="logo-icon" style="width:32px;height:32px;">
+            <svg viewBox="0 0 22 22" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" style="width:18px;height:18px;">
+              <path d="M3 11 Q7 4 11 11 Q15 18 19 11"/>
+              <circle cx="11" cy="11" r="2.5" fill="white" stroke="none"/>
+            </svg>
+          </div>
+          <div class="company">内蒙古极光智控科技有限公司</div>
+        </div>
+        <div class="desc" style="margin-top:10px;">专注工业数据采集与智能控制解决方案，打造可靠的工业物联网感知基础。</div>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-links-title">产品中心</div>
+        <ul class="footer-links-list">
+          <li><a href="#product">极光数采 AIFD-20D</a></li>
+          <li><a href="#">多路温度采集仪</a></li>
+          <li><a href="#">数字量采集模块</a></li>
+          <li><a href="#">无线数据采集仪</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-links-title">解决方案</div>
+        <ul class="footer-links-list">
+          <li><a href="#">电力监测方案</a></li>
+          <li><a href="#">化工过程控制</a></li>
+          <li><a href="#">水务远程监控</a></li>
+          <li><a href="#">工业物联网平台</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-links-title">服务支持</div>
+        <ul class="footer-links-list">
+          <li><a href="#">技术文档下载</a></li>
+          <li><a href="#">产品选型指南</a></li>
+          <li><a href="#">常见问题FAQ</a></li>
+          <li><a href="#contact">联系我们</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 内蒙古极光智控科技有限公司 版权所有</div>
+      <div class="footer-icp"><a href="#">蒙ICP备XXXXXXXX号</a> | 工业和信息化部备案</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== 浮动按钮 ===== -->
+<div id="float-btn">
+  <div id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="返回顶部">
+    <svg viewBox="0 0 18 18" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg>
+  </div>
+  <div class="float-action" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+    <span class="float-tip">在线咨询</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </div>
+</div>
+
+<script>
+  // ===== 轮播逻辑 =====
+  let cur = 0;
+  const total = 3;
+  const wrap = document.getElementById('slidesWrap');
+  const dots = document.querySelectorAll('.dot');
+  let timer = null;
+
+  function goTo(n) {
+    cur = (n + total) % total;
+    wrap.style.transform = 'translateX(-' + (cur * 100 / 3) + '%)';
+    dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+  }
+
+  function startAuto() {
+    timer = setInterval(() => goTo(cur + 1), 5000);
+  }
+  function stopAuto() { clearInterval(timer); }
+
+  document.getElementById('prevBtn').addEventListener('click', () => { stopAuto(); goTo(cur - 1); startAuto(); });
+  document.getElementById('nextBtn').addEventListener('click', () => { stopAuto(); goTo(cur + 1); startAuto(); });
+  dots.forEach(d => d.addEventListener('click', () => { stopAuto(); goTo(parseInt(d.dataset.i)); startAuto(); }));
+  startAuto();
+
+  // ===== 导航滚动变色 =====
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    navbar.style.background = y > 60 ? 'rgba(10,22,40,0.98)' : 'rgba(10,22,40,0.96)';
+  });
+
+  // ===== 返回顶部按钮 =====
+  const backTop = document.getElementById('back-top');
+  window.addEventListener('scroll', () => {
+    backTop.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // ===== 表单提交 =====
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '提交中...';
+    btn.disabled = true;
+    setTimeout(() => {
+      e.target.style.display = 'none';
+      document.getElementById('submit-success').style.display = 'block';
+    }, 800);
+  }
+
+  // ===== 数字滚动动画 =====
+  function animateNum(el, target, suffix) {
+    let start = 0;
+    const step = Math.ceil(target / 40);
+    const inter = setInterval(() => {
+      start = Math.min(start + step, target);
+      el.textContent = start + suffix;
+      if (start >= target) clearInterval(inter);
+    }, 30);
+  }
+
+  // ===== 进入视口动画 =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature-card, .scenario-card, .why-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
