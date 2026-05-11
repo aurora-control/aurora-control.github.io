@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>极光数采 AIFD-20D | 内蒙古极光智控科技有限公司</title>
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <style>
   /* ===== 全局重置 ===== */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1572,46 +1573,50 @@
       <!-- 在线留言表单 -->
       <div class="contact-form">
         <div class="form-title">在线咨询留言</div>
-        <form id="contactForm" onsubmit="handleSubmit(event)">
+        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="c732f1e3-13f0-4bd0-a0c8-0af306bec9cc">
+          <input type="hidden" name="subject" value="【极光数采官网】新的客户咨询">
+          <input type="hidden" name="from_name" value="极光数采官网">
+          <input type="checkbox" name="botcheck" style="display:none">
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">您的姓名 *</label>
-              <input class="form-input" type="text" placeholder="请输入您的姓名" required>
+              <input class="form-input" name="user_name" type="text" placeholder="请输入您的姓名" required>
             </div>
             <div class="form-group">
               <label class="form-label">联系电话 *</label>
-              <input class="form-input" type="tel" placeholder="请输入手机号码" required>
+              <input class="form-input" name="user_phone" type="tel" placeholder="请输入手机号码" required>
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">所在单位</label>
-              <input class="form-input" type="text" placeholder="请输入单位名称">
+              <input class="form-input" name="user_company" type="text" placeholder="请输入单位名称">
             </div>
             <div class="form-group">
               <label class="form-label">咨询类型 *</label>
-              <select class="form-select" required>
+              <select class="form-select" name="consult_type" required>
                 <option value="" disabled selected>请选择咨询类型</option>
-                <option value="quote">产品报价</option>
-                <option value="tech">技术支持</option>
-                <option value="custom">定制开发</option>
-                <option value="demo">样品申请</option>
-                <option value="agent">代理合作</option>
-                <option value="other">其他咨询</option>
+                <option value="产品报价">产品报价</option>
+                <option value="技术支持">技术支持</option>
+                <option value="定制开发">定制开发</option>
+                <option value="样品申请">样品申请</option>
+                <option value="代理合作">代理合作</option>
+                <option value="其他咨询">其他咨询</option>
               </select>
             </div>
           </div>
           <div class="form-row" style="margin-bottom:14px">
             <div class="form-group full">
               <label class="form-label">邮箱地址</label>
-              <input class="form-input" type="email" placeholder="请输入邮箱（选填）">
+              <input class="form-input" name="user_email" type="email" placeholder="请输入邮箱（选填）">
             </div>
           </div>
           <div class="form-group full" style="margin-bottom:14px">
             <label class="form-label">留言内容 *</label>
-            <textarea class="form-textarea" placeholder="请描述您的需求，如：采集信号类型、通道数量、应用场景、系统集成需求等" required></textarea>
+            <textarea class="form-textarea" name="message" placeholder="请描述您的需求，如：采集信号类型、通道数量、应用场景、系统集成需求等" required></textarea>
           </div>
-          <button type="submit" class="form-submit">提交留言 →</button>
+          <button type="submit" class="form-submit" id="submitBtn">提交留言 →</button>
           <p class="form-note">提交后我们将在1个工作日内与您联系，请保持手机畅通</p>
         </form>
         <div id="submit-success">
@@ -1669,6 +1674,11 @@
     <div class="footer-bottom">
       <div class="footer-copy">© 2024 内蒙古极光智控科技有限公司 版权所有</div>
       <div class="footer-icp"><a href="#">蒙ICP备XXXXXXXX号</a> | 工业和信息化部备案</div>
+      <div style="margin-top:8px;font-size:12px;color:rgba(255,255,255,0.4);">
+        <span id="busuanzi_container_site_pv">浏览量 <span id="busuanzi_value_site_pv"></span> 次</span>
+        <span style="margin:0 10px;">|</span>
+        <span id="busuanzi_container_site_uv">访客数 <span id="busuanzi_value_site_uv"></span> 人</span>
+      </div>
     </div>
   </div>
 </footer>
@@ -1678,7 +1688,7 @@
   <div id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="返回顶部">
     <svg viewBox="0 0 18 18" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg>
   </div>
-  <div class="float-action" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  <div class="float-action" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" title="在线咨询">
     <span class="float-tip">在线咨询</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
   </div>
@@ -1721,16 +1731,36 @@
     backTop.classList.toggle('visible', window.scrollY > 400);
   });
 
-  // ===== 表单提交 =====
-  function handleSubmit(e) {
-    e.preventDefault();
-    const btn = e.target.querySelector('.form-submit');
-    btn.textContent = '提交中...';
-    btn.disabled = true;
-    setTimeout(() => {
-      e.target.style.display = 'none';
-      document.getElementById('submit-success').style.display = 'block';
-    }, 800);
+  // ===== 表单提交（Web3Forms发邮件） =====
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = '提交中...';
+      btn.disabled = true;
+
+      const formData = new FormData(contactForm);
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          contactForm.style.display = 'none';
+          document.getElementById('submit-success').style.display = 'block';
+        } else {
+          btn.textContent = '提交失败，请重试';
+          btn.disabled = false;
+        }
+      })
+      .catch(() => {
+        btn.textContent = '提交失败，请重试';
+        btn.disabled = false;
+      });
+    });
   }
 
   // ===== 数字滚动动画 =====
@@ -1760,6 +1790,6 @@
     el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
     observer.observe(el);
   });
-</script>
+  </script>
 </body>
 </html>
